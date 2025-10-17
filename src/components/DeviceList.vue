@@ -6,14 +6,14 @@
           <svg class="w-5 h-5 mr-2 text-indigo-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
           </svg>
-          设备列表
+          裝置列表
         </h2>
         <button
             @click="loadDevices"
             :disabled="loading"
             class="px-3 py-1.5 text-sm bg-indigo-50 text-indigo-600 rounded-lg hover:bg-indigo-100 transition-colors disabled:opacity-50"
         >
-          {{ loading ? '加载中...' : '刷新' }}
+          {{ loading ? '載入中...' : '重新整理' }}
         </button>
       </div>
     </div>
@@ -24,14 +24,14 @@
           <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
           <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
         </svg>
-        <p class="text-gray-500 mt-3">加载中...</p>
+        <p class="text-gray-500 mt-3">載入中...</p>
       </div>
 
       <div v-else-if="!devices || devices.length === 0" class="text-center py-12">
         <svg class="w-16 h-16 text-gray-300 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
         </svg>
-        <p class="text-gray-500">暂无设备数据</p>
+        <p class="text-gray-500">暫無裝置資料</p>
       </div>
 
       <div v-else class="space-y-4">
@@ -63,7 +63,7 @@
                           viewBox="0 0 24 12"
                           fill="none"
                       >
-                        <!-- 电池外壳 -->
+                        <!-- 電池外殼 -->
                         <rect
                             x="0.5"
                             y="0.5"
@@ -75,7 +75,7 @@
                             fill="white"
                             class="dark:fill-[#181a1b]"
                         />
-                        <!-- 电池电量填充 (动态宽度) -->
+                        <!-- 電池電量填充 (動態寬度) -->
                         <rect
                             x="2"
                             y="2"
@@ -85,7 +85,7 @@
                             :fill="getBatteryColor(device.batteryLevel, device.isCharging)"
                             :class="{'battery-charging': device.isCharging}"
                         />
-                        <!-- 电池正极 -->
+                        <!-- 電池正極 -->
                         <rect
                             x="19"
                             y="3.5"
@@ -95,7 +95,7 @@
                             :fill="getBatteryColor(device.batteryLevel, device.isCharging)"
                         />
                       </svg>
-                      <!-- 充电图标叠加 -->
+                      <!-- 充電圖示疊加 -->
                       <svg
                           v-if="device.isCharging"
                           xmlns="http://www.w3.org/2000/svg"
@@ -127,7 +127,7 @@
                       'w-1.5 h-1.5 rounded-full mr-1.5',
                       device.running ? 'bg-green-600' : 'bg-gray-400'
                     ]"></span>
-                    {{ device.running ? '运行中' : '已停止' }}
+                    {{ device.running ? '執行中' : '已停止' }}
                   </span>
                 </div>
               </div>
@@ -143,16 +143,16 @@
 
           <div class="bg-gray-50 rounded-lg p-3 space-y-2 mb-3">
             <div class="flex items-center justify-between text-sm">
-              <span class="text-gray-600">当前应用</span>
+              <span class="text-gray-600">目前應用</span>
               <span class="text-gray-900 font-medium">{{ device.currentApp || 'N/A' }}</span>
             </div>
             <div class="flex items-center justify-between text-sm">
-              <span class="text-gray-600">运行时间</span>
+              <span class="text-gray-600">執行時間</span>
               <span class="text-gray-900 font-medium">{{ formatDate(device.runningSince) }}</span>
             </div>
           </div>
 
-          <!-- AI 总结部分 -->
+          <!-- AI 總結部分 -->
           <div v-if="summaries.summaries && summaries.summaries[device.device]" class="mt-3">
             <div class="bg-blue-50 rounded-lg p-4 border border-blue-100">
               <div class="flex items-center justify-between mb-2">
@@ -160,26 +160,26 @@
                   <svg class="w-4 h-4 mr-1.5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
                   </svg>
-                  AI 总结
+                  AI 總結
                 </h4>
                 <span v-if="summaries.summaries[device.device].published" class="text-xs text-green-600 flex items-center">
                   <svg class="w-3 h-3 mr-1" fill="currentColor" viewBox="0 0 20 20">
                     <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
                   </svg>
-                  已发布
+                  已發布
                 </span>
               </div>
               <p class="text-sm text-gray-700 leading-relaxed whitespace-pre-wrap">
-                {{ summaries.summaries[device.device].summary || '暂无总结内容' }}
+                {{ summaries.summaries[device.device].summary || '暫無總結內容' }}
               </p>
               <div class="mt-2 text-xs text-gray-500">
-                生成时间: {{ formatDate(summaries.summaries[device.device].timestamp) }}
+                生成時間: {{ formatDate(summaries.summaries[device.device].timestamp) }}
               </div>
             </div>
           </div>
           <div v-else class="mt-3">
             <div class="bg-gray-50 rounded-lg p-4 border border-gray-200 text-center">
-              <p class="text-sm text-gray-500">暂无 AI 总结，点击上方按钮生成</p>
+              <p class="text-sm text-gray-500">暫無 AI 總結，點擊上方按鈕生成</p>
             </div>
           </div>
         </div>
@@ -203,18 +203,18 @@ const triggerLoading = reactive({});
 
 const emit = defineEmits(['toast', 'device-count-updated']);
 
-// 获取电池颜色
+// 獲取電池顏色
 const getBatteryColor = (level, isCharging) => {
   if (isCharging) {
-    return '#22c55e'; // 充电时显示绿色
+    return '#22c55e'; // 充電時顯示綠色
   }
   if (level <= 20) {
-    return '#ef4444'; // 低于20%显示红色
+    return '#ef4444'; // 低於20%顯示紅色
   }
-  return '#6b7280'; // 正常状态显示灰色
+  return '#6b7280'; // 正常狀態顯示灰色
 };
 
-// 获取电池文字样式类
+// 獲取電池文字樣式類
 const getBatteryTextClass = (level, isCharging) => {
   if (isCharging) {
     return 'text-green-600 dark:text-green-400';
@@ -230,11 +230,11 @@ const loadDevices = async () => {
   try {
     const response = await getDevicesList();
     devices.value = response;
-    // 发送设备数量给父组件
+    // 發送裝置數量給父元件
     emit('device-count-updated', devices.value.length);
   } catch (error) {
-    console.error('加载设备列表失败:', error);
-    emit('toast', '加载设备列表失败', 'error');
+    console.error('載入裝置列表失敗:', error);
+    emit('toast', '載入裝置列表失敗', 'error');
   } finally {
     loading.value = false;
   }
@@ -246,8 +246,8 @@ const loadSummaries = async () => {
     const response = await getAllSummaries();
     summaries.value = response;
   } catch (error) {
-    console.error('加载总结失败:', error);
-    emit('toast', '加载总结失败', 'error');
+    console.error('載入總結失敗:', error);
+    emit('toast', '載入總結失敗', 'error');
   } finally {
     loadingSummaries.value = false;
   }
@@ -257,14 +257,14 @@ const triggerDeviceSummary = async (deviceId) => {
   triggerLoading[deviceId] = true;
   try {
     await triggerSummary(deviceId);
-    emit('toast', `设备 ${deviceId} 的 AI 总结生成请求已提交`);
+    emit('toast', `裝置 ${deviceId} 的 AI 總結生成請求已提交`);
     setTimeout(() => {
       loadDevices();
       loadSummaries();
     }, 2000);
   } catch (error) {
-    console.error('触发总结失败:', error);
-    emit('toast', error.response?.data?.message || '生成失败', 'error');
+    console.error('觸發總結失敗:', error);
+    emit('toast', error.response?.data?.message || '生成失敗', 'error');
   } finally {
     triggerLoading[deviceId] = false;
   }
@@ -273,7 +273,7 @@ const triggerDeviceSummary = async (deviceId) => {
 const formatDate = (dateString) => {
   if (!dateString) return 'N/A';
   const date = new Date(dateString);
-  return date.toLocaleString('zh-CN', {
+  return date.toLocaleString('zh-TW', {
     year: 'numeric',
     month: '2-digit',
     day: '2-digit',

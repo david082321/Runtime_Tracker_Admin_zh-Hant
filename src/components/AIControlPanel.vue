@@ -4,7 +4,7 @@
       <svg class="w-5 h-5 mr-2 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
       </svg>
-      AI 任务控制
+      AI 任務控制
     </h2>
 
     <div class="space-y-3">
@@ -17,7 +17,7 @@
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
         </svg>
-        {{ loading.start ? '启动中...' : '启动 AI 定时任务' }}
+        {{ loading.start ? '啟動中...' : '啟動 AI 定時任務' }}
       </button>
 
       <button
@@ -29,7 +29,7 @@
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 10a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1h-4a1 1 0 01-1-1v-4z" />
         </svg>
-        {{ loading.stop ? '停止中...' : '停止 AI 定时任务' }}
+        {{ loading.stop ? '停止中...' : '停止 AI 定時任務' }}
       </button>
 
       <button
@@ -40,7 +40,7 @@
         <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
         </svg>
-        {{ loading.refresh ? '刷新中...' : '刷新状态' }}
+        {{ loading.refresh ? '重新整理中...' : '重新整理狀態' }}
       </button>
     </div>
   </div>
@@ -69,11 +69,11 @@ const startAI_Task = async () => {
   loading.start = true;
   try {
     await startAI();
-    emit('toast', 'AI 定时任务已启动', 'success');
+    emit('toast', 'AI 定時任務已啟動', 'success');
     emit('start-ai');
   } catch (error) {
-    console.error('启动失败:', error);
-    emit('toast', error.response?.data?.message || '启动失败', 'error');
+    console.error('啟動失敗:', error);
+    emit('toast', error.response?.data?.message || '啟動失敗', 'error');
   } finally {
     loading.start = false;
   }
@@ -83,11 +83,11 @@ const stopAI_Task = async () => {
   loading.stop = true;
   try {
     await stopAI();
-    emit('toast', 'AI 定时任务已停止', 'success');
+    emit('toast', 'AI 定時任務已停止', 'success');
     emit('stop-ai');
   } catch (error) {
-    console.error('停止失败:', error);
-    emit('toast', error.response?.data?.message || '停止失败', 'error');
+    console.error('停止失敗:', error);
+    emit('toast', error.response?.data?.message || '停止失敗', 'error');
   } finally {
     loading.stop = false;
   }
@@ -97,9 +97,9 @@ const refreshStatus = async () => {
   loading.refresh = true;
   try {
     emit('refresh-status');
-    emit('toast', '刷新成功', 'success');
+    emit('toast', '重新整理成功', 'success');
   } catch (error) {
-    emit('toast', '刷新失败', 'error');
+    emit('toast', '重新整理失敗', 'error');
   } finally {
     loading.refresh = false;
   }

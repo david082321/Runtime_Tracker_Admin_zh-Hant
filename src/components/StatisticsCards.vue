@@ -3,9 +3,9 @@
     <div class="bg-white rounded-xl shadow-sm p-6 border border-gray-100">
       <div class="flex items-center justify-between">
         <div>
-          <p class="text-sm font-medium text-gray-600">定时任务</p>
+          <p class="text-sm font-medium text-gray-600">定時任務</p>
           <p class="text-2xl font-bold text-gray-900 mt-2">
-            {{ aiStatus.enabled ? '已启用' : '已禁用' }}
+            {{ aiStatus.enabled ? '已啟用' : '已停用' }}
           </p>
         </div>
         <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
@@ -19,7 +19,7 @@
     <div class="bg-white rounded-xl shadow-sm p-6 border border-gray-100">
       <div class="flex items-center justify-between">
         <div>
-          <p class="text-sm font-medium text-gray-600">定时任务</p>
+          <p class="text-sm font-medium text-gray-600">定時任務</p>
           <p class="text-2xl font-bold text-gray-900 mt-2">{{ aiStatus.cronJobsCount || 0 }}</p>
         </div>
         <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
@@ -33,7 +33,7 @@
     <div class="bg-white rounded-xl shadow-sm p-6 border border-gray-100">
       <div class="flex items-center justify-between">
         <div>
-          <p class="text-sm font-medium text-gray-600">设备总数</p>
+          <p class="text-sm font-medium text-gray-600">裝置總數</p>
           <p class="text-2xl font-bold text-gray-900 mt-2">{{ deviceCount }}</p>
         </div>
         <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center">

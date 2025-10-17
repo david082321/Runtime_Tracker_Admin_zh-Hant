@@ -93,7 +93,7 @@ const loadStatus = async () => {
     const response = await getAIStatus();
     aiStatus.value = response;
   } catch (error) {
-    console.error('加载状态失败:', error);
+    console.error('載入狀態失敗:', error);
   }
 };
 

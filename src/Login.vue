@@ -1,20 +1,20 @@
 <template>
   <div class="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 via-white to-purple-50">
     <div class="w-full max-w-md px-6">
-      <!-- 登录卡片 -->
+      <!-- 登入卡片 -->
       <div class="bg-white rounded-2xl shadow-xl p-8 space-y-6">
-        <!-- Logo 和标题 -->
+        <!-- Logo 和標題 -->
         <div class="text-center space-y-2">
           <div class="w-16 h-16 bg-gradient-to-br from-blue-500 to-purple-600 rounded-xl mx-auto flex items-center justify-center">
             <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
             </svg>
           </div>
-          <h2 class="text-2xl font-bold text-gray-900">后台管理系统</h2>
-          <p class="text-sm text-gray-500">请登录您的管理员账户</p>
+          <h2 class="text-2xl font-bold text-gray-900">後台管理系統</h2>
+          <p class="text-sm text-gray-500">請登入您的管理員帳戶</p>
         </div>
 
-        <!-- 登录表单 -->
+        <!-- 登入表單 -->
         <form @submit.prevent="handleLogin" class="space-y-4">
           <!-- API 地址 -->
           <div>
@@ -28,9 +28,9 @@
             />
           </div>
 
-          <!-- 用户名 -->
+          <!-- 使用者名稱 -->
           <div>
-            <label class="block text-sm font-medium text-gray-700 mb-2">用户名</label>
+            <label class="block text-sm font-medium text-gray-700 mb-2">使用者名稱</label>
             <div class="relative">
               <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                 <svg class="h-5 w-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -42,14 +42,14 @@
                   type="text"
                   required
                   class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all outline-none"
-                  placeholder="请输入用户名"
+                  placeholder="請輸入使用者名稱"
               />
             </div>
           </div>
 
-          <!-- 密码 -->
+          <!-- 密碼 -->
           <div>
-            <label class="block text-sm font-medium text-gray-700 mb-2">密码</label>
+            <label class="block text-sm font-medium text-gray-700 mb-2">密碼</label>
             <div class="relative">
               <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                 <svg class="h-5 w-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -61,7 +61,7 @@
                   :type="showPassword ? 'text' : 'password'"
                   required
                   class="w-full pl-10 pr-12 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all outline-none"
-                  placeholder="请输入密码"
+                  placeholder="請輸入密碼"
               />
               <button
                   type="button"
@@ -79,7 +79,7 @@
             </div>
           </div>
 
-          <!-- 错误提示（持久显示） -->
+          <!-- 錯誤提示（持久顯示） -->
           <div v-if="errorMessage" class="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg text-sm flex items-start">
             <svg class="h-5 w-5 mr-2 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
               <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd" />
@@ -87,7 +87,7 @@
             <span>{{ errorMessage }}</span>
           </div>
 
-          <!-- 登录按钮 -->
+          <!-- 登入按鈕 -->
           <button
               type="submit"
               :disabled="loading"
@@ -97,14 +97,14 @@
               <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
               <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
             </svg>
-            {{ loading ? '登录中...' : '登录' }}
+            {{ loading ? '登入中...' : '登入' }}
           </button>
         </form>
       </div>
 
-      <!-- 页脚 -->
+      <!-- 頁尾 -->
       <div class="mt-6 text-center text-sm text-gray-500">
-        <p>© 2025 后台管理系统. All rights reserved.</p>
+        <p>© 2025 後台管理系統. All rights reserved.</p>
       </div>
     </div>
   </div>
@@ -124,18 +124,18 @@ const showPassword = ref(false);
 const loading = ref(false);
 const errorMessage = ref('');
 
-// 标准化 API URL
+// 標準化 API URL
 const normalizeApiUrl = (url) => {
   if (!url) return '';
 
   let normalized = url.trim();
 
-  // 添加协议
+  // 添加協議
   if (!normalized.match(/^https?:\/\//i)) {
     normalized = 'https://' + normalized;
   }
 
-  // 移除末尾斜杠
+  // 移除末尾斜槓
   normalized = normalized.replace(/\/+$/, '');
 
   return normalized;
@@ -143,7 +143,7 @@ const normalizeApiUrl = (url) => {
 
 const handleLogin = async () => {
   if (!apiUrl.value || !username.value || !password.value) {
-    errorMessage.value = '请填写完整信息';
+    errorMessage.value = '請填寫完整資訊';
     return;
   }
 
@@ -171,11 +171,11 @@ const handleLogin = async () => {
       localStorage.setItem('admin_username', username.value);
       await router.push('/admin');
     } else {
-      errorMessage.value = data.message || '登录失败';
+      errorMessage.value = data.message || '登入失敗';
     }
   } catch (error) {
-    console.error('登录错误:', error);
-    errorMessage.value = error.response?.data?.message || error.message || '登录失败，请检查 API 地址或稍后重试';
+    console.error('登入錯誤:', error);
+    errorMessage.value = error.response?.data?.message || error.message || '登入失敗，請檢查 API 地址或稍後重試';
   } finally {
     loading.value = false;
   }
